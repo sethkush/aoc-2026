@@ -18,3 +18,9 @@
               collect (list key val))
         #'>
         :key #'second))
+
+(defun solve (filename)
+  (reduce #'*
+          (mapcar #'first
+                  (subseq (sort-by-count (count-occurrences (read-numbers filename)))
+                          0 3))))
