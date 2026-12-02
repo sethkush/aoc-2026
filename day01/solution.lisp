@@ -11,3 +11,10 @@
     (loop for n in numbers
           do (incf (gethash n counts 0)))
     counts))
+
+(defun sort-by-count (counts)
+  (sort (loop for key being the hash-keys of counts
+                using (hash-value val)
+              collect (list key val))
+        #'>
+        :key #'second))
