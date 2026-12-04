@@ -5,3 +5,9 @@
                       (position current "roygbv"))
                    6)))
     (if (= dist 0) 6 dist)))
+
+(defun total-distance (program)
+  (loop with current = #\r
+        for c across program
+        sum (step-distance current c)
+        do (setf current c)))
