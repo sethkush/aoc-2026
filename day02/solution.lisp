@@ -15,3 +15,9 @@
 (defun solve (filename)
   (with-open-file (stream filename)
     (total-distance (read-line stream nil))))
+
+;;; Part 2: greedy order is each colour, then the one just behind it.
+(defun rearrange (program)
+  (sort (copy-seq program)
+        #'<
+        :key (lambda (c) (position c "rvbgyo"))))
