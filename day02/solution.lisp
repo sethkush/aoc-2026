@@ -1,0 +1,7 @@
+;;;; Advent of Code 2026, Day 2: Fulminating Farmland
+
+(defun step-distance (current target)
+  (let ((dist (mod (- (position target "roygbv")
+                      (position current "roygbv"))
+                   6)))
+    (if (= dist 0) 6 dist)))
