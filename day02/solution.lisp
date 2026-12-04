@@ -12,12 +12,16 @@
         sum (step-distance current c)
         do (setf current c)))
 
-(defun solve (filename)
-  (with-open-file (stream filename)
-    (total-distance (read-line stream nil))))
 
 ;;; Part 2: greedy order is each colour, then the one just behind it.
 (defun rearrange (program)
   (sort (copy-seq program)
         #'<
         :key (lambda (c) (position c "rvbgyo"))))
+
+(defun solve (filename prepare)
+  (with-open-file (stream filename)
+    (total-distance (funcall prepare (read-line stream nil)))))
+
+;;; Part 1: (solve "day02/input.txt" #'identity)
+;;; Part 2: (solve "day02/input.txt" #'rearrange)
