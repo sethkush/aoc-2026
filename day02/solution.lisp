@@ -11,3 +11,7 @@
         for c across program
         sum (step-distance current c)
         do (setf current c)))
+
+(defun solve (filename)
+  (with-open-file (stream filename)
+    (total-distance (read-line stream nil))))
