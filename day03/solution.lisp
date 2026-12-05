@@ -10,6 +10,8 @@
 (defun tree-at-p (grid r c)
   (and (< r (length grid))
        (< c (length (aref grid 0)))
+       (>= r 0)
+       (>= c 0)
        (char= (char (aref grid r) c) #\#)))
 
 (defun count-squares (grid)
