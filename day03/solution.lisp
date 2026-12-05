@@ -33,3 +33,17 @@
           append (loop for c below size
                        when (tree-at-p grid r c)
                          collect (list r c)))))
+
+;;; For each ordered pair of trees A, B, turn the step A->B by 90 degrees,
+;;; (a, b) -> (b, -a), to get the other two corners. Each square is found
+;;; once from each of its 4 edges, so divide by 4.
+(defun count-rotated-squares (grid)
+  (let ((trees (tree-positions grid)))
+    (/ (loop for (r1 c1) in trees                            ; tree A
+             sum (loop for (r2 c2) in trees                  ; tree B
+                       for a = (- r2 r1)                     ; step from A to B is (a, b)
+                       for b = (- c2 c1)
+                       count (and (not (= 0 b a))            ; B must not be A
+                                  (tree-at-p grid (+ r2 b) (- c2 a))     ; C = B + (b, -a)
+                                  (tree-at-p grid (+ r1 b) (- c1 a)))))  ; D = A + (b, -a)
+       4)))
