@@ -47,3 +47,9 @@
                                   (tree-at-p grid (+ r2 b) (- c2 a))     ; C = B + (b, -a)
                                   (tree-at-p grid (+ r1 b) (- c1 a)))))  ; D = A + (b, -a)
        4)))
+
+(defun solve (filename counter)
+  (funcall counter (read-grid filename)))
+
+;;; Part 1: (solve "day03/input.txt" #'count-squares)
+;;; Part 2: (solve "day03/input.txt" #'count-rotated-squares)
