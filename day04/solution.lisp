@@ -8,5 +8,5 @@
 (defun period-works-p (barcode p)
   (let ((n (length barcode)))
     (loop for i below n
-          always (loop for j from i below n by p
+          always (loop for j from (+ i p) below n by p
                        always (compatible-p (char barcode i) (char barcode j))))))
