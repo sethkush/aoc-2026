@@ -15,3 +15,9 @@
   (loop for p from 1 to (length barcode)
         when (period-works-p barcode p)
           return p))
+
+(defun solve (filename)
+  (with-open-file (stream filename)
+    (loop for line = (read-line stream nil)
+          while line
+          sum (min-period line))))
