@@ -21,3 +21,15 @@
     (loop for line = (read-line stream nil)
           while line
           sum (min-period line))))
+
+;;; Part 2: the whole file is one barcode.
+
+(defun read-joined (filename)
+  (with-open-file (in filename)
+    (with-output-to-string (out)
+      (loop for line = (read-line in nil)
+            while line
+            do (write-string line out)))))
+
+;;; Part 1: (solve "day04/input.txt")
+;;; Part 2: (min-period (read-joined "day04/input.txt"))
