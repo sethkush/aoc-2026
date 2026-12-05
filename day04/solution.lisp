@@ -16,13 +16,14 @@
         when (period-works-p barcode p)
           return p))
 
-(defun solve (filename)
+;;; Reading the input: each reader returns a list of barcodes.
+
+(defun read-barcodes (filename)
+  "Part 1: each line is its own barcode."
   (with-open-file (stream filename)
     (loop for line = (read-line stream nil)
           while line
-          sum (min-period line))))
-
-;;; Part 2: the whole file is one barcode.
+          collect line)))
 
 (defun read-joined (filename)
   (with-open-file (in filename)
@@ -31,5 +32,13 @@
             while line
             do (write-string line out)))))
 
-;;; Part 1: (solve "day04/input.txt")
-;;; Part 2: (min-period (read-joined "day04/input.txt"))
+(defun read-one-barcode (filename)
+  "Part 2: the whole file is one barcode, so return a list of just that one."
+  (list (read-joined filename)))
+
+(defun solve (filename reader)
+  (loop for barcode in (funcall reader filename)
+        sum (min-period barcode)))
+
+;;; Part 1: (solve "day04/input.txt" #'read-barcodes)
+;;; Part 2: (solve "day04/input.txt" #'read-one-barcode)
