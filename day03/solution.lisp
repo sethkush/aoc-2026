@@ -11,3 +11,14 @@
   (and (< r (length grid))
        (< c (length (aref grid 0)))
        (char= (char (aref grid r) c) #\#)))
+
+(defun count-squares (grid)
+  (let ((size (length grid)))                 ; the grid is square
+    (loop for r below size
+          sum (loop for c1 below size
+                    sum (loop for c2 from (+ c1 1) below size
+                              for k = (- c2 c1)
+                              count (and (tree-at-p grid r c1)
+                                         (tree-at-p grid r c2)
+                                         (tree-at-p grid (+ r k) c1)
+                                         (tree-at-p grid (+ r k) c2)))))))
