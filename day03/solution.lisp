@@ -6,3 +6,8 @@
                   while line
                   collect line))
           'vector))
+
+(defun tree-at-p (grid r c)
+  (and (< r (length grid))
+       (< c (length (aref grid 0)))
+       (char= (char (aref grid r) c) #\#)))
