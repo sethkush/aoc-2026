@@ -22,3 +22,12 @@
                                 when (tree-at-p grid r c2)  ; top-right must be a tree
                                   count (and (tree-at-p grid (+ r k) c1)
                                              (tree-at-p grid (+ r k) c2)))))))
+
+;;; Part 2
+
+(defun tree-positions (grid)
+  (let ((size (length grid)))
+    (loop for r below size
+          append (loop for c below size
+                       when (tree-at-p grid r c)
+                         collect (list r c)))))
